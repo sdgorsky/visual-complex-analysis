@@ -1,8 +1,8 @@
-import type { ReactNode } from "react";
-import styles from "./Sidebar.module.css";
+import type { ReactNode } from 'react'
+import styles from './Sidebar.module.css'
 
 interface Props {
-  children: ReactNode;
+  children: ReactNode
 }
 
 export function Sidebar({ children }: Props) {
@@ -14,5 +14,5 @@ export function Sidebar({ children }: Props) {
       </div>
       {children}
     </aside>
-  );
+  )
 }

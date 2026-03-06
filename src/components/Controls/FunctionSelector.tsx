@@ -1,11 +1,11 @@
-import type { ComplexFunctionDef } from "../../types";
-import { Math } from "../Math";
-import styles from "./FunctionSelector.module.css";
+import type { ComplexFunctionDef } from '../../types'
+import { Math } from '../Math'
+import styles from './FunctionSelector.module.css'
 
 interface Props {
-  functions: ComplexFunctionDef[];
-  activeId: string;
-  onSelect: (id: string) => void;
+  functions: ComplexFunctionDef[]
+  activeId: string
+  onSelect: (id: string) => void
 }
 
 export function FunctionSelector({ functions, activeId, onSelect }: Props) {
@@ -16,7 +16,7 @@ export function FunctionSelector({ functions, activeId, onSelect }: Props) {
         {functions.map((f) => (
           <button
             key={f.id}
-            className={`${styles.button} ${f.id === activeId ? styles.active : ""}`}
+            className={`${styles.button} ${f.id === activeId ? styles.active : ''}`}
             onClick={() => onSelect(f.id)}
           >
             <Math latex={f.latex} />
@@ -24,5 +24,5 @@ export function FunctionSelector({ functions, activeId, onSelect }: Props) {
         ))}
       </div>
     </div>
-  );
+  )
 }

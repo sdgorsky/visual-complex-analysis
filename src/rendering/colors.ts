@@ -7,9 +7,9 @@
  */
 export function hsl(hue: number, sat: number, lightness: number, alpha = 1): string {
   if (alpha < 1) {
-    return `hsla(${hue}, ${sat}%, ${lightness}%, ${alpha})`;
+    return `hsla(${hue}, ${sat}%, ${lightness}%, ${alpha})`
   }
-  return `hsl(${hue}, ${sat}%, ${lightness}%)`;
+  return `hsl(${hue}, ${sat}%, ${lightness}%)`
 }
 
 /**
@@ -17,8 +17,8 @@ export function hsl(hue: number, sat: number, lightness: number, alpha = 1): str
  * Maps red (0) → yellow (60).
  */
 export function verticalColor(t: number, alpha = 1): string {
-  const hue = t * 60; // 0 = red, 60 = yellow
-  return hsl(hue, 85, 55, alpha);
+  const hue = t * 60 // 0 = red, 60 = yellow
+  return hsl(hue, 85, 55, alpha)
 }
 
 /**
@@ -26,6 +26,6 @@ export function verticalColor(t: number, alpha = 1): string {
  * Maps blue (210) → cyan (180).
  */
 export function horizontalColor(t: number, alpha = 1): string {
-  const hue = 210 - t * 30; // 210 = blue, 180 = cyan
-  return hsl(hue, 85, 55, alpha);
+  const hue = 210 - t * 30 // 210 = blue, 180 = cyan
+  return hsl(hue, 85, 55, alpha)
 }

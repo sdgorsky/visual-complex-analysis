@@ -1,11 +1,11 @@
-import { useState, useCallback } from "react";
-import type { ParamDef } from "../../types";
-import styles from "./ParameterControls.module.css";
+import { useState, useCallback } from 'react'
+import type { ParamDef } from '../../types'
+import styles from './ParameterControls.module.css'
 
 interface Props {
-  params: ParamDef[];
-  values: Record<string, number>;
-  onChange: (key: string, value: number) => void;
+  params: ParamDef[]
+  values: Record<string, number>
+  onChange: (key: string, value: number) => void
 }
 
 export function ParameterControls({ params, values, onChange }: Props) {
@@ -13,15 +13,10 @@ export function ParameterControls({ params, values, onChange }: Props) {
     <div className={styles.section}>
       <div className={styles.label}>Parameters</div>
       {params.map((p) => (
-        <ParamSlider
-          key={p.key}
-          param={p}
-          value={values[p.key] ?? p.default}
-          onChange={onChange}
-        />
+        <ParamSlider key={p.key} param={p} value={values[p.key] ?? p.default} onChange={onChange} />
       ))}
     </div>
-  );
+  )
 }
 
 function ParamSlider({
@@ -29,23 +24,23 @@ function ParamSlider({
   value,
   onChange,
 }: {
-  param: ParamDef;
-  value: number;
-  onChange: (key: string, value: number) => void;
+  param: ParamDef
+  value: number
+  onChange: (key: string, value: number) => void
 }) {
-  const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState("");
+  const [editing, setEditing] = useState(false)
+  const [draft, setDraft] = useState('')
 
-  const display = Number.isInteger(value) ? String(value) : value.toFixed(2);
+  const display = Number.isInteger(value) ? String(value) : value.toFixed(2)
 
   const commitDraft = useCallback(() => {
-    setEditing(false);
-    const parsed = parseFloat(draft);
+    setEditing(false)
+    const parsed = parseFloat(draft)
     if (!Number.isNaN(parsed)) {
-      const clamped = Math.min(param.max, Math.max(param.min, parsed));
-      onChange(param.key, clamped);
+      const clamped = Math.min(param.max, Math.max(param.min, parsed))
+      onChange(param.key, clamped)
     }
-  }, [draft, param, onChange]);
+  }, [draft, param, onChange])
 
   return (
     <div className={styles.param}>
@@ -60,17 +55,17 @@ function ParamSlider({
             onChange={(e) => setDraft(e.target.value)}
             onBlur={commitDraft}
             onKeyDown={(e) => {
-              if (e.key === "Enter") commitDraft();
-              if (e.key === "Escape") setEditing(false);
+              if (e.key === 'Enter') commitDraft()
+              if (e.key === 'Escape') setEditing(false)
             }}
           />
         ) : (
           <span
             className={styles.paramInput}
-            style={{ cursor: "text" }}
+            style={{ cursor: 'text' }}
             onClick={() => {
-              setDraft(display);
-              setEditing(true);
+              setDraft(display)
+              setEditing(true)
             }}
           >
             {display}
@@ -87,5 +82,5 @@ function ParamSlider({
         onChange={(e) => onChange(param.key, parseFloat(e.target.value))}
       />
     </div>
-  );
+  )
 }
