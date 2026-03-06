@@ -1,0 +1,33 @@
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+}
+
+.panel {
+  position: relative;
+  width: 500px;
+  height: 500px;
+  flex-shrink: 0;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.4em;
+  font-size: 18px;
+  color: #5b9ef5;
+  margin-bottom: 6px;
+  user-select: none;
+}

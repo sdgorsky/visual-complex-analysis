@@ -1,0 +1,11 @@
+.shell {
+  display: flex;
+  height: 100%;
+  width: 100%;
+}
+
+.canvasArea {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
