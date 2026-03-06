@@ -11,9 +11,30 @@ tidy:
 
 up:
 	@echo "Checking required tools..."
-	@command -v node >/dev/null 2>&1 || { echo "node: NOT FOUND"; MISSING=1; }
-	@command -v npm >/dev/null 2>&1 || { echo "npm: NOT FOUND"; MISSING=1; }
-	@command -v docker >/dev/null 2>&1 || { echo "docker: NOT FOUND (optional, needed for 'make docker')"; }
+	@echo ""
+	@if command -v node >/dev/null 2>&1; then \
+		echo "node: $$(node --version)"; \
+	else \
+		echo "node: NOT FOUND"; \
+		read -p "Install node via brew? [y/N] " yn; \
+		if [ "$$yn" = "y" ] || [ "$$yn" = "Y" ]; then \
+			brew install node; \
+		else \
+			echo "Skipping node install. node is required to continue."; \
+			exit 1; \
+		fi; \
+	fi
+	@if command -v docker >/dev/null 2>&1; then \
+		echo "docker: $$(docker --version | head -c 40)"; \
+	else \
+		echo "docker: NOT FOUND (optional, needed for 'make docker')"; \
+		read -p "Install Docker via brew? [y/N] " yn; \
+		if [ "$$yn" = "y" ] || [ "$$yn" = "Y" ]; then \
+			brew install --cask docker; \
+		else \
+			echo "Skipping Docker install."; \
+		fi; \
+	fi
 	@echo ""
 	@echo "Installing npm dependencies..."
 	npm install
